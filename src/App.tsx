@@ -6,6 +6,7 @@ import { DebugPanel } from './components/DebugPanel'
 import { GlossaryModal } from './components/GlossaryModal'
 import { MarketSummaryPanel } from './components/MarketSummaryPanel'
 import { NewsTickerBar } from './components/NewsTickerBar'
+import { NovelPromoBanner } from './components/NovelPromoBanner'
 import { ObservationControls } from './components/ObservationControls'
 import { RateGauge } from './components/RateGauge'
 import { StockDetailPanel } from './components/StockDetailPanel'
@@ -302,6 +303,8 @@ export const App: React.FC = () => {
           onOpenSettings={() => setDebugOpen(true)}
         />
       )}
+
+      {!uiHidden && forestSupport && !forestSupport.active && <NovelPromoBanner />}
 
       <main className={`safari-stage ${worldTransition ? 'world-transitioning' : ''}`}>
         <canvas ref={canvasRef} className="safari-canvas" />
